@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bf4f21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23bf4f21'/%3E%3Ccircle cx='16' cy='17' r='8' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<title>Menu Harian</title>
+<style>
+:root{
+  --aksen:#bf4f21; --aksen-muda:#fcf2ea; --teks:#231f1c; --redup:#6f665f;
+  --garis:#e8e0d8; --latar:#fff; --ok:#2f7a4a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--latar);padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:var(--aksen);color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+header h1{margin:0;font-size:18px;font-weight:650;letter-spacing:.2px}
+header p{margin:2px 0 0;font-size:13px;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:14px 14px 0}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:#fff;border-top:1px solid var(--garis);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:56px;border:0;background:none;font:inherit;font-size:14px;color:var(--redup);cursor:pointer}
+nav button[aria-current="page"]{color:var(--aksen);font-weight:650;box-shadow:inset 0 3px 0 var(--aksen)}
+button,select,input{font:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--aksen);background:var(--aksen);color:#fff;cursor:pointer}
+.btn.garis{background:#fff;color:var(--aksen)}
+.btn.kecil{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.nav-tanggal{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.nav-tanggal h2{flex:1;margin:0;font-size:18px;text-align:center}
+.nav-tanggal button{width:44px;height:44px;border-radius:10px;border:1px solid var(--garis);background:#fff;font-size:20px;cursor:pointer}
+.slot{border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.slot .label{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--redup);margin-bottom:4px}
+.slot .judul{font-weight:600}
+.slot .meta{font-size:13px;color:var(--redup);margin-top:2px}
+.slot .aksi{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.slot.kosong{background:var(--aksen-muda);border-style:dashed}
+.ringkas{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.hari{border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.hari:active{background:var(--aksen-muda)}
+.hari.sekarang{border-color:var(--aksen);box-shadow:0 0 0 1px var(--aksen)}
+.hari h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}
+.hari h3 span{font-weight:400;color:var(--redup);font-size:13px}
+.hari ul{margin:0;padding:0;list-style:none;font-size:14px}
+.hari li{padding:2px 0;color:var(--teks);display:grid;grid-template-columns:92px 1fr;gap:6px}
+.hari li.k{color:#a39a92}
+.hari li b{font-weight:500;color:var(--redup);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.filter{display:grid;gap:8px;margin-bottom:12px}
+.filter input[type=search],.filter select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--garis);border-radius:10px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--garis);background:#fff;cursor:pointer;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--aksen);border-color:var(--aksen);color:#fff}
+.baris{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cek{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px}
+.cek input{width:20px;height:20px}
+.hitung{font-size:13px;color:var(--redup);margin:4px 2px 10px}
+.kartu{border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.kartu .judul{font-weight:600}
+.kartu .meta{font-size:13px;color:var(--redup);margin-top:2px}
+.kartu .aksi{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.perkiraan{font-size:11px;background:var(--aksen-muda);color:var(--aksen);border-radius:6px;padding:1px 6px;margin-left:4px}
+.banner{background:var(--aksen-muda);border:1px solid var(--aksen);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.banner span{font-size:14px}
+a.tautan{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--garis);color:var(--aksen);text-decoration:none;font-size:14px}
+dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,420px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin:0 0 12px}
+dialog label{display:block;font-size:13px;color:var(--redup);margin:10px 0 4px}
+dialog select,dialog textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--garis);border-radius:10px}
+dialog textarea{min-height:120px}
+dialog .aksi{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--teks);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw}
+.kosongan{text-align:center;color:var(--redup);padding:28px 8px}
+.peringatan{background:#fff4e5;border:1px solid #f0c27a;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+footer{max-width:640px;margin:18px auto 0;padding:0 14px;font-size:12px;color:var(--redup)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Menu Harian</h1>
+  <p id="sub">Susun menu Senin sampai Jumat dari koleksi resep</p>
+</header>
+<main id="main" aria-live="polite"></main>
+<footer>Aplikasi hanya menampilkan judul, kategori, bahan utama, dan tautan ke sumber resep. Isi resep tetap milik pembuatnya. Bahan bertanda <em>perkiraan</em> diambil dari judul.</footer>
+<nav aria-label="Navigasi utama">
+  <button data-tab="hari" aria-current="page">Hari ini</button>
+  <button data-tab="minggu">Minggu</button>
+  <button data-tab="katalog">Katalog</button>
+</nav>
+<dialog id="dlg"></dialog>
+<script src="data.js"></script>
+<script>
+"use strict";
+/* ---------- Data ---------- */
+const D = window.DATA;
+const KAT = D.kategori, BHN = D.bahan, SMB = D.sumber;
+const SLOTS = [["l1","Lauk 1"],["l2","Lauk 2"],["s","Sayur"],["p","Pelengkap"]];
+const GRUP = {
+  "Lauk Pauk":"lauk","Nasi, Mie & Pasta":"lauk",
+  "Sayur & Tumisan":"sayur","Sup & Soto":"sayur"
+};
+const grupDari = k => GRUP[k] || "pelengkap";
+const SLOT_GRUP = {l1:"lauk",l2:"lauk",s:"sayur",p:"pelengkap"};
+
+const RESEP = D.resep.map(r => ({
+  url:r[0], judul:r[1], kat:KAT[r[2]], bahan:r[3]<0?"":BHN[r[3]], est:!!r[4],
+  sumber:SMB[r[5]], koleksi:!!r[6], grup:grupDari(KAT[r[2]]), cari:(r[1]+" "+KAT[r[2]]+" "+(r[3]<0?"":BHN[r[3]])).toLowerCase()
+}));
+const BY_URL = new Map(RESEP.map(r => [r.url, r]));
+
+/* ---------- Penyimpanan (di HP ini saja) ---------- */
+let memPlan = {}, simpanOk = true;
+const KUNCI = "menu-harian-v1";
+function muat(){
+  try{ const t = localStorage.getItem(KUNCI); return t ? JSON.parse(t) : {}; }
+  catch(e){ simpanOk = false; return memPlan; }
+}
+function simpan(p){
+  memPlan = p;
+  try{ localStorage.setItem(KUNCI, JSON.stringify(p)); }catch(e){ simpanOk = false; }
+}
+let plan = muat();
+
+/* ---------- Tanggal ---------- */
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const dariIso = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const tambah = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const senin = d => { const x = new Date(d.getFullYear(),d.getMonth(),d.getDate()); const w = (x.getDay()+6)%7; return tambah(x,-w); };
+const fHari = d => d.toLocaleDateString("id-ID",{weekday:"long"});
+const fPanjang = d => d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"});
+const fPendek = d => d.toLocaleDateString("id-ID",{day:"numeric",month:"short"});
+
+/* ---------- Status layar ---------- */
+const S = {
+  tab:"hari", tanggal:iso(new Date()), minggu:iso(senin(new Date())),
+  pilih:null, // {tanggal, slot}
+  f:{q:"", grup:"semua", kat:"", bahan:"", koleksi:false}, tampil:40
+};
+
+/* ---------- Util DOM ---------- */
+const $ = s => document.querySelector(s);
+function h(tag, attrs, ...anak){
+  const e = document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(k==="class") e.className=v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2),v);
+    else if(v===true) e.setAttribute(k,"");
+    else if(v!==false && v!=null) e.setAttribute(k,v);
+  }
+  for(const a of anak.flat()){ if(a==null||a===false) continue; e.append(a.nodeType?a:document.createTextNode(a)); }
+  return e;
+}
+const amanUrl = u => /^https?:\/\//i.test(u) ? u : "#";
+function toast(t){
+  const e = h("div",{class:"toast",role:"status"},t); document.body.append(e); setTimeout(()=>e.remove(),2200);
+}
+async function salin(teks){
+  try{ await navigator.clipboard.writeText(teks); toast("Tersalin"); }
+  catch(e){ tampilDialog("Salin teks ini", teks); }
+}
+
+/* ---------- Logika menu ---------- */
+const ambil = (tgl,slot) => (plan[tgl]||{})[slot] ? BY_URL.get(plan[tgl][slot]) || null : null;
+function set(tgl,slot,url){
+  const p = {...plan}; p[tgl] = {...(p[tgl]||{})};
+  if(url) p[tgl][slot]=url; else delete p[tgl][slot];
+  if(!Object.keys(p[tgl]).length) delete p[tgl];
+  simpan(p); plan = p;
+}
+function teksMenu(tgl){
+  const d = dariIso(tgl);
+  const baris = SLOTS.map(([k,n]) => { const r = ambil(tgl,k); return n+": "+(r?r.judul:"-"); });
+  return "Menu "+fPanjang(d)+"\n"+baris.join("\n");
+}
+function bahanLabel(r){
+  return r.bahan ? [r.bahan, r.est ? h("span",{class:"perkiraan"},"perkiraan") : null] : "bahan belum tercatat";
+}
+
+/* ---------- Dialog ---------- */
+const dlg = $("#dlg");
+function tampilDialog(judul, isi, aksi){
+  dlg.replaceChildren(h("h3",{},judul), typeof isi==="string" ? h("textarea",{readonly:true,onfocus:e=>e.target.select()},isi) : isi,
+    h("div",{class:"aksi"}, aksi || h("button",{class:"btn",onclick:()=>dlg.close()},"Tutup")));
+  if(!dlg.open) dlg.showModal();
+}
+
+/* ---------- Layar: Hari ini ---------- */
+function layarHari(){
+  const d = dariIso(S.tanggal);
+  const adalah = S.tanggal===iso(new Date());
+  const kontainer = h("div");
+  kontainer.append(h("div",{class:"nav-tanggal"},
+    h("button",{"aria-label":"Hari sebelumnya",onclick:()=>{S.tanggal=iso(tambah(d,-1));render();}},"‹"),
+    h("h2",{},(adalah?"Hari ini · ":"")+fPanjang(d)),
+    h("button",{"aria-label":"Hari berikutnya",onclick:()=>{S.tanggal=iso(tambah(d,1));render();}},"›")));
+  if(!adalah) kontainer.append(h("div",{style:"text-align:center;margin:-4px 0 12px"},h("button",{class:"btn garis kecil",onclick:()=>{S.tanggal=iso(new Date());render();}},"Kembali ke hari ini")));
+  for(const [k,n] of SLOTS) kontainer.append(kartuSlot(S.tanggal,k,n));
+  const isi = SLOTS.some(([k])=>ambil(S.tanggal,k));
+  kontainer.append(h("div",{class:"ringkas"},
+    h("button",{class:"btn garis",disabled:!isi,onclick:()=>salin(teksMenu(S.tanggal))},"Salin menu"),
+    h("a",{class:"btn garis",style:"display:inline-flex;align-items:center;text-decoration:none"+(isi?"":";pointer-events:none;opacity:.45"),href:"https://wa.me/?text="+encodeURIComponent(teksMenu(S.tanggal)),target:"_blank",rel:"noopener"},"Kirim lewat WhatsApp")));
+  return kontainer;
+}
+function kartuSlot(tgl,k,n){
+  const r = ambil(tgl,k);
+  if(!r) return h("div",{class:"slot kosong"},
+    h("div",{class:"label"},n), h("div",{class:"meta"},"Belum dipilih"),
+    h("div",{class:"aksi"},h("button",{class:"btn kecil",onclick:()=>mulaiPilih(tgl,k)},"Pilih resep")));
+  return h("div",{class:"slot"},
+    h("div",{class:"label"},n), h("div",{class:"judul"},r.judul),
+    h("div",{class:"meta"},r.kat+" · ",bahanLabel(r)),
+    h("div",{class:"aksi"},
+      h("a",{class:"tautan",href:amanUrl(r.url),target:"_blank",rel:"noopener"},"Buka resep ↗"),
+      h("button",{class:"btn garis kecil",onclick:()=>mulaiPilih(tgl,k)},"Ganti"),
+      h("button",{class:"btn garis kecil","aria-label":"Hapus "+n,onclick:()=>{set(tgl,k,null);render();}},"Hapus")));
+}
+
+/* ---------- Layar: Minggu ---------- */
+function layarMinggu(){
+  const m = dariIso(S.minggu), kont = h("div");
+  const hariKerja = [0,1,2,3,4].map(i=>iso(tambah(m,i)));
+  const terisi = hariKerja.reduce((a,t)=>a+SLOTS.filter(([k])=>ambil(t,k)).length,0);
+  kont.append(h("div",{class:"nav-tanggal"},
+    h("button",{"aria-label":"Minggu sebelumnya",onclick:()=>{S.minggu=iso(tambah(m,-7));render();}},"‹"),
+    h("h2",{},fPendek(m)+" – "+fPendek(tambah(m,4))),
+    h("button",{"aria-label":"Minggu berikutnya",onclick:()=>{S.minggu=iso(tambah(m,7));render();}},"›")));
+  kont.append(h("div",{class:"hitung"},terisi+" dari 20 slot terisi"));
+  for(const t of hariKerja){
+    const d = dariIso(t);
+    kont.append(h("div",{class:"hari"+(t===iso(new Date())?" sekarang":""),role:"button",tabindex:"0",
+      onclick:()=>{S.tanggal=t;S.tab="hari";render();},
+      onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();S.tanggal=t;S.tab="hari";render();}}},
+      h("h3",{},fHari(d),h("span",{},fPendek(d))),
+      h("ul",{},SLOTS.map(([k,n])=>{const r=ambil(t,k);return h("li",{class:r?"":"k"},h("b",{},n),r?r.judul:"belum dipilih");}))));
+  }
+  kont.append(h("div",{class:"ringkas"},
+    h("button",{class:"btn garis",disabled:!terisi,onclick:()=>salin(hariKerja.map(teksMenu).join("\n\n"))},"Salin menu seminggu"),
+    h("button",{class:"btn garis",onclick:dialogCadangan},"Cadangan")));
+  return kont;
+}
+function dialogCadangan(){
+  const ta = h("textarea",{id:"cad"},JSON.stringify(plan));
+  tampilDialog("Cadangan menu", h("div",{},
+    h("p",{style:"font-size:14px;margin:0 0 8px"},"Menu tersimpan di HP ini saja. Salin teks di bawah sebagai cadangan, atau tempel cadangan lama lalu tekan Pulihkan."),ta),
+    [h("button",{class:"btn garis",onclick:()=>salin(ta.value)},"Salin"),
+     h("button",{class:"btn",onclick:()=>{try{const o=JSON.parse(ta.value);if(typeof o!=="object"||Array.isArray(o)||!o)throw 0;simpan(o);plan=o;dlg.close();render();toast("Menu dipulihkan");}catch(e){toast("Teks cadangan tidak valid");}}},"Pulihkan")]);
+}
+
+/* ---------- Layar: Katalog ---------- */
+function mulaiPilih(tgl,slot){
+  S.pilih={tanggal:tgl,slot}; S.tab="katalog";
+  S.f={q:"",grup:SLOT_GRUP[slot],kat:"",bahan:"",koleksi:false}; S.tampil=40; render();
+}
+function saring(){
+  const f=S.f, kata=f.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let hasil = RESEP.filter(r =>
+    (f.grup==="semua"||r.grup===f.grup) && (!f.kat||r.kat===f.kat) && (!f.bahan||r.bahan===f.bahan) &&
+    (!f.koleksi||r.koleksi) && kata.every(k=>r.cari.includes(k)));
+  hasil.sort((a,b)=>(b.koleksi-a.koleksi));
+  return hasil;
+}
+function layarKatalog(){
+  const kont = h("div");
+  if(S.pilih){
+    const n = SLOTS.find(s=>s[0]===S.pilih.slot)[1];
+    kont.append(h("div",{class:"banner"},
+      h("span",{},"Memilih ",h("b",{},n)," untuk ",fPanjang(dariIso(S.pilih.tanggal))),
+      h("button",{class:"btn garis kecil",onclick:()=>{S.pilih=null;S.tab="hari";render();}},"Batal")));
+  }
+  const q = h("input",{type:"search",placeholder:"Cari resep, mis. ayam kecap",value:S.f.q,"aria-label":"Cari resep",
+    oninput:e=>{S.f.q=e.target.value;S.tampil=40;daftarUlang();}});
+  const chip = (id,t)=>h("button",{"aria-pressed":String(S.f.grup===id),onclick:()=>{S.f.grup=id;S.f.kat="";S.tampil=40;render();}},t);
+  const katOpsi = [...new Set(RESEP.filter(r=>S.f.grup==="semua"||r.grup===S.f.grup).map(r=>r.kat))].sort();
+  const sel = (nilai,opsi,semua,fn,label)=>h("select",{"aria-label":label,onchange:e=>{fn(e.target.value);S.tampil=40;daftarUlang();}},
+    h("option",{value:""},semua), opsi.map(o=>h("option",{value:o,selected:o===nilai},o)));
+  kont.append(h("div",{class:"filter"},q,
+    h("div",{class:"chips"},chip("semua","Semua"),chip("lauk","Lauk"),chip("sayur","Sayur"),chip("pelengkap","Pelengkap")),
+    h("div",{class:"baris"},sel(S.f.kat,katOpsi,"Semua kategori",v=>S.f.kat=v,"Kategori"),sel(S.f.bahan,[...BHN].sort(),"Semua bahan",v=>S.f.bahan=v,"Bahan utama")),
+    h("label",{class:"cek"},h("input",{type:"checkbox",checked:S.f.koleksi,onchange:e=>{S.f.koleksi=e.target.checked;S.tampil=40;daftarUlang();}}),"Hanya Koleksi Saya")));
+  kont.append(h("div",{id:"daftar"}));
+  setTimeout(daftarUlang,0);
+  return kont;
+}
+function daftarUlang(){
+  const wadah = $("#daftar"); if(!wadah) return;
+  const hasil = saring(), tampil = hasil.slice(0,S.tampil);
+  wadah.replaceChildren(h("div",{class:"hitung"},hasil.length.toLocaleString("id-ID")+" resep"));
+  if(!hasil.length){ wadah.append(h("div",{class:"kosongan"},"Tidak ada resep yang cocok. Coba kata kunci atau filter lain.")); return; }
+  for(const r of tampil){
+    wadah.append(h("div",{class:"kartu"},
+      h("div",{class:"judul"},r.judul),
+      h("div",{class:"meta"},r.kat+" · ",bahanLabel(r)),
+      h("div",{class:"meta"},r.sumber+(r.koleksi?" · Koleksi Saya":"")),
+      h("div",{class:"aksi"},
+        h("button",{class:"btn kecil",onclick:()=>pilihResep(r)},S.pilih?"Pilih":"Tambah ke menu"),
+        h("a",{class:"tautan",href:amanUrl(r.url),target:"_blank",rel:"noopener"},"Buka resep ↗"))));
+  }
+  if(hasil.length>tampil.length) wadah.append(h("button",{class:"btn garis",style:"width:100%;margin:6px 0 12px",onclick:()=>{S.tampil+=40;daftarUlang();}},"Muat lebih banyak"));
+}
+function pilihResep(r){
+  if(S.pilih){
+    set(S.pilih.tanggal,S.pilih.slot,r.url);
+    S.tanggal=S.pilih.tanggal; S.pilih=null; S.tab="hari"; render(); toast("Ditambahkan ke menu"); return;
+  }
+  // Mode bebas: pilih tanggal dan slot lewat dialog.
+  const m = senin(new Date()), hari=[];
+  for(let i=0;i<14;i++){ const d=tambah(new Date(),i); if(d.getDay()!==0&&d.getDay()!==6) hari.push(d); }
+  const awal = SLOTS.find(([k])=>SLOT_GRUP[k]===r.grup) || SLOTS[0];
+  const sTgl = h("select",{id:"pt"},hari.map(d=>h("option",{value:iso(d)},fPanjang(d))));
+  const sSlot = h("select",{id:"ps"},SLOTS.map(([k,n])=>h("option",{value:k,selected:k===awal[0]},n)));
+  tampilDialog("Tambah ke menu", h("div",{},h("p",{style:"margin:0;font-weight:600"},r.judul),h("label",{for:"pt"},"Hari"),sTgl,h("label",{for:"ps"},"Slot"),sSlot),
+    [h("button",{class:"btn garis",onclick:()=>dlg.close()},"Batal"),
+     h("button",{class:"btn",onclick:()=>{set(sTgl.value,sSlot.value,r.url);dlg.close();render();toast("Ditambahkan ke menu");}},"Simpan")]);
+}
+
+/* ---------- Render ---------- */
+function render(){
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===S.tab?"page":"false"));
+  const m = $("#main"); m.replaceChildren();
+  if(!simpanOk) m.append(h("div",{class:"peringatan"},"Penyimpanan browser tidak tersedia, jadi menu hilang saat halaman ditutup."));
+  m.append(S.tab==="hari"?layarHari():S.tab==="minggu"?layarMinggu():layarKatalog());
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.tab!=="katalog") S.pilih=null;
+  S.tab=b.dataset.tab; render();
+}));
+render();
+</script>
+</body>
+</html>
