@@ -13,9 +13,9 @@ export type Grup = "lauk" | "sayur" | "tambahan" | "lainnya";
 export const PEMETAAN_KATEGORI: Record<string, Grup> = {
   "lauk pauk": "lauk",
   "nasi, mie & pasta": "lauk",
+  "sup & soto": "lauk",
 
   "sayur & tumisan": "sayur",
-  "sup & soto": "sayur",
 
   "sambal, saus & bumbu": "tambahan",
   "camilan & gorengan": "tambahan",

@@ -34,6 +34,7 @@ describe("kategori", () => {
     expect(grupDari("Lauk Pauk")).toBe("lauk");
     expect(grupDari("  sayur  &  tumisan ")).toBe("sayur");
     expect(grupDari("Minuman")).toBe("tambahan");
+    expect(grupDari("Sup & Soto")).toBe("lauk");
     expect(grupDari("Kue Kering")).toBe("lainnya");
     expect(grupDari("Kategori baru")).toBe("lainnya");
     expect(grupDari("")).toBe("lainnya");
